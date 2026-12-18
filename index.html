@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Glider Barbershop — стрижём и бреем · Плесецкая, 4 · Санкт-Петербург</title>
+<meta name="description" content="Барбершоп Glider на Плесецкой, 4. Мужские и детские стрижки, борода, опасная бритва. 5,0 на Яндекс Картах. Ежедневно 10:00–22:00.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="logo-w.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0b; --bg-2:#121212; --bg-3:#191919; --paper:#efece6; --ink:#0b0b0b;
+  --text:#f2f0ec; --muted:#8d8a85; --line:rgba(242,240,236,.12); --line-2:rgba(242,240,236,.24);
+  --red:#e3121b; --red-2:#ff2d36;
+  --disp:"Oswald","Arial Narrow",sans-serif; --body:"Inter Tight",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.75,.15,1); --pad:clamp(20px,4.4vw,72px); --max:1600px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font:500 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.bw{filter:grayscale(1) contrast(1.12) brightness(.92)}
+
+/* grain over everything */
+.grain{position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,6%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 30px;font:600 15px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .35s var(--ease),transform .35s var(--ease)}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn-red:hover{color:var(--ink)}
+.btn-red:hover::before{transform:none}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-line::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--text);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.btn-line:hover{color:var(--ink)}
+.btn-line:hover::before{transform:none}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:clip-path 1.1s var(--ease)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro .pole{width:34px;height:150px}
+.intro b{display:block;margin-top:22px;text-align:center;font:600 12px/1 var(--mono);letter-spacing:.3em;color:var(--muted)}
+.intro b i{font-style:normal;color:var(--text)}
+
+/* ---------- barber pole ---------- */
+.pole{position:relative;display:flex;flex-direction:column;align-items:center}
+.pole .cap{width:120%;height:14px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#4a4a4a,#f4f4f4 35%,#9a9a9a 60%,#2a2a2a);flex:none}
+.pole .cap.b{border-radius:3px 3px 7px 7px}
+.pole .tube{flex:1;width:100%;position:relative;overflow:hidden;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,#f4f4f4 12px 24px,#101010 24px 36px,#f4f4f4 36px 48px);background-size:100% 67.88px;animation:pole 1.4s linear infinite}
+.pole .tube::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.35) 32%,rgba(255,255,255,0) 50%,rgba(0,0,0,.6))}
+@keyframes pole{to{background-position:0 67.88px}}
+
+/* ---------- top bar + header ---------- */
+.topbar{position:relative;z-index:60;background:var(--paper);color:var(--ink);font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.topbar .wrap{display:flex;align-items:center;gap:28px;height:38px}
+.topbar .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(227,18,27,.2);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.topbar .sp{flex:1}
+.topbar a{border-bottom:1px solid rgba(11,11,11,.35)}
+.hide-s{display:inline}
+header.hdr{position:sticky;top:0;z-index:50;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
+header.hdr.solid{background:rgba(11,11,11,.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--line)}
+.hdr .wrap{display:flex;align-items:center;gap:36px;height:84px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px;transition:transform .8s var(--ease)}
+.brand:hover img{transform:rotate(-360deg)}
+.brand span{font:700 22px/1 var(--disp);letter-spacing:.2em}
+.brand small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.42em;color:var(--muted);margin-top:5px}
+nav.main{display:flex;gap:34px;margin-left:auto}
+nav.main a{font:500 13px/1 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:#cfccc6;position:relative;padding:8px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+nav.main a:hover{color:#fff}
+nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+.hdr .btn{height:48px;padding:0 22px;font-size:13px}
+.burger{display:none;width:48px;height:48px;position:relative;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.burger i{position:absolute;left:13px;right:13px;height:2px;background:var(--text);transition:transform .45s var(--ease),opacity .3s,top .45s var(--ease)}
+.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:23px;right:19px}.burger i:nth-child(3){top:29px}
+body.menu .burger i:nth-child(1){top:23px;transform:rotate(45deg)}
+body.menu .burger i:nth-child(2){opacity:0;transform:translateX(10px)}
+body.menu .burger i:nth-child(3){top:23px;transform:rotate(-45deg)}
+
+/* mobile menu */
+.mnav{position:fixed;inset:0;z-index:45;background:var(--bg);padding:150px var(--pad) 40px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 44px) 80px);transition:clip-path .8s var(--ease);visibility:hidden}
+body.menu .mnav{clip-path:circle(150% at calc(100% - 44px) 80px);visibility:visible}
+.mnav a.l{display:flex;align-items:baseline;gap:16px;font:600 clamp(40px,11vw,64px)/1.08 var(--disp);text-transform:uppercase;letter-spacing:.01em;border-bottom:1px solid var(--line);padding:10px 0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .6s var(--ease),color .3s}
+.mnav a.l em{font:500 12px/1 var(--mono);font-style:normal;color:var(--red);letter-spacing:.1em}
+.mnav a.l:active{color:var(--red)}
+body.menu .mnav a.l{opacity:1;transform:none}
+body.menu .mnav a.l:nth-child(2){transition-delay:.05s}body.menu .mnav a.l:nth-child(3){transition-delay:.1s}body.menu .mnav a.l:nth-child(4){transition-delay:.15s}body.menu .mnav a.l:nth-child(5){transition-delay:.2s}body.menu .mnav a.l:nth-child(6){transition-delay:.25s}
+.mnav .foot{margin-top:auto;display:grid;gap:14px}
+.mnav .foot .btn{justify-content:center}
+.mnav .foot p{color:var(--muted);font-size:14px}
+body.menu{overflow:hidden}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 122px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero .bg{position:absolute;inset:-6% 0 0;z-index:-2}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);transition:transform 2.6s var(--ease)}
+body.ready .hero .bg img{transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,11,.95) 0%,rgba(11,11,11,.7) 45%,rgba(11,11,11,.35) 100%),linear-gradient(0deg,var(--bg) 0%,rgba(11,11,11,0) 40%)}
+.hero .wrap{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-top:6vh;padding-bottom:7vh;width:100%}
+.hero .kick{display:flex;align-items:center;gap:14px;color:#d8d5cf}
+.hero .kick::before{content:"";width:46px;height:2px;background:var(--red)}
+.hero h1{margin:26px 0 0;font:700 clamp(92px,17.5vw,330px)/.8 var(--disp);letter-spacing:-.01em;text-transform:uppercase;filter:url(#rough)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+body.ready .hero h1 .ln span{transform:none}
+body.ready .hero h1 .ln:nth-child(2) span{transition-delay:.12s}
+.hero h1 .ln:nth-child(2){font-size:.33em;letter-spacing:.42em;line-height:1.25;color:var(--red);margin-top:.12em}
+.hero .lead{max-width:540px;margin-top:30px;font-size:clamp(17px,1.3vw,20px);color:#cfccc6}
+.hero .lead b{color:#fff;font-weight:600}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.hero .side{display:flex;flex-direction:column;align-items:center;gap:34px;padding-bottom:6px}
+.hero .side .pole{width:30px;height:clamp(200px,30vh,330px)}
+.badge{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.badge svg text{font:600 10.5px var(--mono);letter-spacing:.32em;fill:#d8d5cf;text-transform:uppercase}
+.badge b{font:700 40px/1 var(--disp);display:block;text-align:center}
+.badge b small{display:block;font:500 10px/1 var(--mono);letter-spacing:.2em;color:var(--muted);margin-top:6px}
+.badge b em{font-style:normal;color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted)}
+.scroll-hint i{width:1px;height:46px;background:linear-gradient(var(--text),transparent);animation:drip 2s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marq{background:var(--red);color:#fff;overflow:hidden;transform:rotate(-1.6deg) scale(1.04);margin:-18px 0 0;position:relative;z-index:3;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.marq .tr{display:flex;width:max-content;animation:marq 32s linear infinite}
+.marq span{display:flex;align-items:center;gap:34px;padding:18px 17px;font:700 clamp(22px,2.3vw,34px)/1 var(--disp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.marq span svg{width:26px;height:26px;flex:none}
+.marq.alt{background:var(--paper);color:var(--ink);transform:rotate(1.2deg) scale(1.04);margin:-30px 0 0;z-index:2}
+.marq.alt .tr{animation-direction:reverse;animation-duration:40s}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding:clamp(96px,11vw,190px) 0;position:relative}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:50px;align-items:end;margin-bottom:clamp(48px,5vw,84px)}
+.idx{display:flex;align-items:center;gap:14px;color:var(--muted);margin-bottom:24px}
+.idx b{color:var(--red);font-weight:600}
+.idx::after{content:"";width:60px;height:1px;background:var(--line-2)}
+h2{font:700 clamp(54px,7.8vw,140px)/.86 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+h2 .o{color:transparent;-webkit-text-stroke:1.5px var(--text)}
+h2 .r{color:var(--red)}
+.head p{color:#aaa6a0;font-size:clamp(16px,1.15vw,19px);max-width:520px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:clamp(28px,3vw,48px) clamp(18px,2vw,34px);border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .v{font:700 clamp(54px,6vw,104px)/.9 var(--disp);letter-spacing:-.01em}
+.stat .v em{font-style:normal;color:var(--red)}
+.stat p{margin-top:14px;color:var(--muted);font-size:15px;max-width:230px}
+
+/* ---------- about ---------- */
+.about .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,1.6vw,26px);margin-top:clamp(60px,7vw,110px)}
+.ph{position:relative;overflow:hidden;background:var(--bg-3)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .8s}
+.ph:hover img{transform:scale(1.05)}
+.ph .tag{position:absolute;left:16px;bottom:16px;background:var(--bg);padding:8px 12px;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.about .p1{grid-column:1/7;aspect-ratio:4/5}
+.about .txt{grid-column:8/13;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.about .txt .big{font:500 clamp(26px,2.3vw,40px)/1.18 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.about .txt .big em{font-style:normal;color:var(--red)}
+.about .txt p{color:#aaa6a0}
+.about .p2{grid-column:8/13;aspect-ratio:16/11}
+.ritual{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(70px,8vw,130px);border-top:1px solid var(--line)}
+.rit{padding:34px 28px 34px 0;border-right:1px solid var(--line);margin-right:28px;position:relative}
+.rit:last-child{border-right:0;margin-right:0}
+.rit .n{display:block;font:600 13px/1 var(--mono);color:var(--red);letter-spacing:.1em}
+.rit svg{width:44px;height:44px;margin:26px 0 22px;color:var(--text)}
+.rit h3{font:600 26px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.rit p{margin-top:12px;color:var(--muted);font-size:15.5px}
+
+/* ---------- services ---------- */
+.svc{background:var(--paper);color:var(--ink)}
+.svc .idx{color:#6c6862}.svc .idx::after{background:rgba(11,11,11,.25)}
+.svc h2 .o{-webkit-text-stroke-color:var(--ink)}
+.svc .head p{color:#55524d}
+.lvl{display:inline-flex;padding:5px;background:var(--ink);gap:4px;margin-bottom:40px;position:relative}
+.lvl button{position:relative;z-index:1;height:52px;padding:0 26px;color:#bbb;font:600 13px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;transition:color .35s}
+.lvl button.on{color:#fff}
+.lvl .knob{position:absolute;top:5px;bottom:5px;left:5px;background:var(--red);transition:transform .5s var(--ease),width .5s var(--ease)}
+.lvl-note{display:inline-block;margin-left:18px;color:#6c6862;font-size:14px;vertical-align:middle}
+.plist{border-top:2px solid var(--ink)}
+.prow{display:grid;grid-template-columns:70px minmax(0,1fr) 120px 170px 170px;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid rgba(11,11,11,.16);position:relative;isolation:isolate;cursor:pointer}
+.prow::before{content:"";position:absolute;inset:0 calc(var(--pad) * -1);z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--ease)}
+.prow:hover::before{transform:scaleY(1)}
+.prow:hover{color:var(--paper)}
+.prow .n{font:500 13px/1 var(--mono);color:#8a867f}
+.prow h3{font:600 clamp(24px,2.3vw,38px)/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.prow h3 small{display:block;font:400 15px/1.4 var(--body);text-transform:none;letter-spacing:0;color:#6c6862;margin-top:6px;transition:color .3s}
+.prow:hover h3 small{color:#9d9993}
+.prow .t{font:500 13px/1 var(--mono);letter-spacing:.08em;color:#6c6862;transition:color .3s}
+.prow:hover .t{color:#bbb}
+.prow .p{font:700 clamp(30px,2.8vw,48px)/1 var(--disp);text-align:right;white-space:nowrap}
+.prow .p small{font-size:.5em;margin-left:4px}
+.prow .p .old{display:none}
+.prow .go{justify-self:end;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 18px;box-shadow:inset 0 0 0 1.5px currentColor;font:600 12px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,box-shadow .3s}
+.prow:hover .go{background:var(--red);color:#fff;box-shadow:none}
+.prow .go svg{width:15px;height:15px}
+.p-flip{display:inline-block;animation:flip .5s var(--ease)}
+@keyframes flip{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
+.svc .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:34px;color:#6c6862;font-size:14.5px;flex-wrap:wrap}
+
+/* ---------- barbers ---------- */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,1.8vw,28px)}
+.tphoto{grid-column:1/-1;aspect-ratio:21/8}
+.tphoto img{object-position:50% 30%}
+.bcard{position:relative;background:var(--bg-2);overflow:hidden;min-height:clamp(480px,40vw,640px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,3vw,48px);isolation:isolate;box-shadow:inset 0 0 0 1px var(--line)}
+.bcard .ini{position:absolute;right:-.06em;bottom:-.2em;z-index:-1;font:700 clamp(300px,34vw,560px)/1 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(242,240,236,.1);transition:-webkit-text-stroke-color .6s,transform 1.2s var(--ease)}
+.bcard:hover .ini{-webkit-text-stroke-color:rgba(227,18,27,.55);transform:translateY(-14px)}
+.bcard .razor{position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);transform:scaleX(0);transition:transform .9s var(--ease)}
+.bcard:hover .razor{transform:scaleX(1)}
+.bcard .rk{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:9px 14px;background:var(--red);color:#fff;font:600 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.bcard .rk.w{background:var(--paper);color:var(--ink)}
+.bcard h3{font:700 clamp(64px,7vw,124px)/.85 var(--disp);text-transform:uppercase}
+.bcard .meta{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.bcard .meta b{display:block;color:var(--text);font:600 30px/1 var(--disp);margin-bottom:6px}
+.bcard .meta b em{font-style:normal;color:var(--red)}
+.bcard q{display:block;margin-top:28px;max-width:470px;font-size:17px;color:#cfccc6;quotes:"«" "»"}
+.bcard q + span{display:block;margin-top:10px;color:var(--muted);font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.bcard .btn{margin-top:32px;align-self:flex-start}
+
+/* ---------- works ---------- */
+.works{overflow:hidden}
+.strip{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 var(--pad);cursor:grab;user-select:none;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:var(--pad)}
+.strip::after{content:"";flex:none;width:1px}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:none;width:clamp(260px,24vw,400px);aspect-ratio:3/4;scroll-snap-align:start;position:relative;overflow:hidden;background:var(--bg-3)}
+.strip figure:nth-child(3n+2){margin-top:60px}
+.strip img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter .7s,transform 1.2s var(--ease)}
+.strip figure:hover img{filter:grayscale(0) contrast(1.05);transform:scale(1.04)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:500 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between}
+.strip figcaption b{color:var(--red);font-weight:600}
+.works .ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:34px;gap:20px}
+.works .bar{flex:1;height:2px;background:var(--line);position:relative;max-width:520px}
+.works .bar i{position:absolute;left:0;top:0;bottom:0;width:20%;background:var(--red);transition:left .15s}
+.arrows{display:flex;gap:10px}
+.arrows button{width:58px;height:58px;box-shadow:inset 0 0 0 1.5px var(--line-2);display:grid;place-items:center;transition:background .3s,color .3s}
+.arrows button:hover{background:var(--text);color:var(--ink)}
+.arrows svg{width:20px;height:20px}
+
+/* ---------- reviews ---------- */
+.rev{background:var(--bg-2)}
+.rev .score{display:flex;align-items:center;gap:28px;margin-bottom:60px;flex-wrap:wrap}
+.rev .score .big{font:700 clamp(110px,14vw,230px)/.8 var(--disp);letter-spacing:-.02em}
+.rev .score .big em{font-style:normal;color:var(--red)}
+.stars{display:flex;gap:4px;color:var(--red)}
+.stars svg{width:22px;height:22px}
+.rev .score p{color:var(--muted);margin-top:10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:640px;margin-left:auto}
+.chips span{padding:9px 14px;box-shadow:inset 0 0 0 1px var(--line-2);font:500 12px/1 var(--mono);letter-spacing:.06em;color:#cfccc6}
+.chips span b{color:var(--red);font-weight:600;margin-left:6px}
+.quotes{position:relative;min-height:300px}
+.qt{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .9s var(--ease);pointer-events:none}
+.qt.on{opacity:1;transform:none;pointer-events:auto;position:relative}
+.qt blockquote{font:500 clamp(28px,3.3vw,58px)/1.12 var(--disp);text-transform:uppercase;letter-spacing:.005em;max-width:1280px}
+.qt blockquote::before{content:"“";display:block;font:700 .1em/1 var(--disp);font-size:clamp(110px,10vw,180px);height:.5em;color:var(--red)}
+.qt cite{display:flex;gap:16px;align-items:center;margin-top:30px;font-style:normal;color:var(--muted);font:500 12.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.qt cite b{color:var(--text);font-weight:600}
+.rev .nav{display:flex;align-items:center;gap:20px;margin-top:50px}
+.rev .dots{display:flex;gap:8px}
+.rev .dots button{width:34px;height:4px;background:var(--line-2);transition:background .3s,width .4s var(--ease)}
+.rev .dots button.on{background:var(--red);width:64px}
+
+/* ---------- booking ---------- */
+.book{position:relative;overflow:hidden;isolation:isolate}
+.book .bgimg{position:absolute;inset:0;z-index:-2}
+.book .bgimg img{width:100%;height:100%;object-fit:cover}
+.book::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--bg) 0%,rgba(11,11,11,.84) 30%,rgba(11,11,11,.84) 70%,var(--bg) 100%)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(40px,6vw,110px);align-items:center}
+.bk h2{font-size:clamp(64px,9.5vw,176px)}
+.bk .lead{margin-top:28px;color:#cfccc6;max-width:520px}
+.panel{background:var(--paper);color:var(--ink);padding:clamp(26px,3vw,44px);position:relative}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--paper) 10px 20px,var(--ink) 20px 30px,var(--paper) 30px 40px)}
+.panel h3{font:700 32px/1 var(--disp);text-transform:uppercase}
+.panel .lbl{display:block;margin:26px 0 12px;color:#6c6862}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;box-shadow:inset 0 0 0 1.5px rgba(11,11,11,.18);text-align:left;font-size:15.5px;transition:box-shadow .25s,background .25s,color .25s}
+.opt b{font:600 18px/1 var(--disp);white-space:nowrap}
+.opt:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.opt.on{background:var(--ink);color:var(--paper);box-shadow:none}
+.opt.on b{color:var(--red-2)}
+.opt small{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a867f;margin-top:6px}
+.opt.on small{color:#9d9993}
+.panel .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;padding-top:22px;border-top:2px solid var(--ink)}
+.panel .sum span{color:#6c6862}
+.panel .sum b{font:700 46px/1 var(--disp)}
+.panel .btn{width:100%;justify-content:center;margin-top:20px}
+.panel .note{margin-top:14px;color:#6c6862;font-size:13px;text-align:center}
+
+/* ---------- contacts ---------- */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,1.8vw,28px)}
+.ct .info{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line);padding:clamp(28px,3vw,48px);display:flex;flex-direction:column;gap:32px}
+.ct .info h3{font:700 clamp(46px,4.6vw,82px)/.9 var(--disp);text-transform:uppercase}
+.ct dl{display:grid;gap:22px}
+.ct dt{color:var(--muted);margin-bottom:8px}
+.ct dd{font-size:clamp(18px,1.4vw,22px)}
+.ct dd a:hover{color:var(--red)}
+.ct .open{display:inline-flex;align-items:center;gap:10px;color:#fff}
+.ct .open i{width:9px;height:9px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 4px rgba(43,212,107,.2)}
+.ct .open.closed i{background:var(--red);box-shadow:0 0 0 4px rgba(227,18,27,.2)}
+.ct .map{position:relative;min-height:520px;background:var(--bg-3);overflow:hidden}
+.ct .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(1.05) brightness(.9)}
+.ct .map .pin{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;transform:translate(-50%,-100%)}
+.ct .map::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* ---------- footer ---------- */
+footer{padding:clamp(70px,8vw,130px) 0 40px;border-top:1px solid var(--line);overflow:hidden}
+.ft-top{display:grid;grid-template-columns:auto 1fr auto;gap:50px;align-items:center}
+.ft-top img{width:clamp(140px,14vw,220px);animation:spin 40s linear infinite}
+.ft-top .big{font:700 clamp(40px,5vw,92px)/.9 var(--disp);text-transform:uppercase}
+.ft-top .big em{font-style:normal;color:var(--red)}
+.ft-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.ft-bot nav{display:flex;gap:26px;flex-wrap:wrap}
+.ft-bot a:hover{color:var(--text)}
+
+/* ---------- side scroll pole ---------- */
+.sidepole{position:fixed;right:18px;top:50%;z-index:40;height:220px;width:10px;transform:translateY(-50%);opacity:0;transition:opacity .5s}
+.sidepole.on{opacity:1}
+.sidepole .rail{position:absolute;inset:14px 1px;background:rgba(242,240,236,.08);overflow:hidden;border-radius:2px}
+.sidepole .fill{position:absolute;left:0;right:0;top:0;height:0;background:repeating-linear-gradient(-45deg,var(--red) 0 4px,#f4f4f4 4px 8px,#111 8px 12px,#f4f4f4 12px 16px);background-size:100% 22.6px;animation:pole2 .9s linear infinite}
+@keyframes pole2{to{background-position:0 22.6px}}
+.sidepole .c{position:absolute;left:-2px;right:-2px;height:8px;border-radius:3px;background:linear-gradient(90deg,#4a4a4a,#eee 40%,#777)}
+.sidepole .c.t{top:4px}.sidepole .c.b{bottom:4px}
+
+/* mobile book bar */
+.mbar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1200px){
+  .prow{grid-template-columns:50px minmax(0,1fr) 100px 150px}
+  .prow .go{display:none}
+  .ritual{grid-template-columns:1fr 1fr}
+  .rit:nth-child(2){border-right:0;margin-right:0}
+  .rit:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:1024px){
+  nav.main,.hdr .btn{display:none}
+  .burger{display:block;margin-left:auto}
+  .head{grid-template-columns:1fr;gap:24px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .about .p1{grid-column:1/-1;aspect-ratio:4/3}
+  .about .txt{grid-column:1/-1}
+  .about .p2{grid-column:1/-1}
+  .team{grid-template-columns:1fr}
+  .bk{grid-template-columns:1fr}
+  .ct{grid-template-columns:1fr}
+  .ct .map{min-height:380px}
+  .ft-top{grid-template-columns:auto 1fr}
+  .ft-top .btn{grid-column:1/-1;justify-self:start}
+  .sidepole{display:none}
+}
+@media (max-width:700px){
+  body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .hide-s{display:none}
+  .topbar .wrap{gap:12px;font-size:10px;white-space:nowrap;letter-spacing:.08em}
+  .hero .kick{margin-top:118px}
+  .hdr .wrap{height:70px}
+  .brand img{width:44px;height:44px}
+  .brand span{font-size:19px}
+  .hero{min-height:calc(100svh - 108px)}
+  .hero .wrap{grid-template-columns:1fr;padding-bottom:12vh}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(11,11,11,.78) 50%,rgba(11,11,11,.45) 100%)}
+  .hero .side{position:absolute;right:var(--pad);top:28px;padding:0}
+  .hero .side .pole{display:none}
+  .badge{width:112px;height:112px}
+  .badge svg text{font-size:13px}
+  .badge b{font-size:30px}
+  .hero h1{font-size:clamp(86px,27vw,160px);margin-top:22px}
+  .hero .cta .btn{flex:1;justify-content:center;padding:0 18px}
+  .scroll-hint{display:none}
+  .stat{padding:26px 16px}
+  .stat .v{font-size:56px}
+  .ritual{grid-template-columns:1fr}
+  .rit{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:28px 0}
+  .lvl{display:flex}
+  .lvl button{flex:1;padding:0 10px;font-size:12px}
+  .lvl-note{display:block;margin:-24px 0 30px}
+  .prow{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:22px 0}
+  .prow .n{display:none}
+  .prow .t{grid-column:1;grid-row:2}
+  .prow .p{grid-row:1/3;grid-column:2;align-self:center}
+  .bcard{min-height:520px}
+  .tphoto{aspect-ratio:4/3}
+  .strip figure{width:72vw}
+  .strip figure:nth-child(3n+2){margin-top:0}
+  .arrows{display:none}
+  .works .bar{max-width:none}
+  .opts.two{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr;gap:30px}
+  .ft-top img{width:130px}
+  .mbar{display:grid;grid-template-columns:auto 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:44;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{display:flex;align-items:center;justify-content:center;height:58px;font:600 14px/1 var(--disp);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  .mbar .call{width:58px;background:var(--paper);color:var(--ink)}
+  .mbar .call svg{width:22px;height:22px}
+  .mbar .go{background:var(--red);color:#fff;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .hero h1 .ln span{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <symbol id="i-arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-scis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 18M8.2 15.8 20 6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  </defs>
+</svg>
+<div class="grain"></div>
+
+<div class="intro" id="intro">
+  <div>
+    <div class="pole" style="margin:0 auto"><div class="cap"></div><div class="tube"></div><div class="cap b"></div></div>
+    <b>GLIDER · <i id="ipc">00</i></b>
+  </div>
+</div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="dot"></span><span id="tb-open">Ежедневно 10:00–22:00</span>
+    <span class="hide-s">Плесецкая, 4 · Приморский район</span>
+    <span class="sp"></span>
+    <a href="tel:+79681933957">+7 968 193-39-57</a>
+  </div>
+</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Glider Barbershop"><img src="logo-w.png" alt=""><div><span>GLIDER</span><small>BARBERSHOP</small></div></a>
+    <nav class="main">
+      <a href="#about">О нас</a><a href="#prices">Цены</a><a href="#team">Барберы</a><a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-red" href="#book">Записаться <svg><use href="#i-arr"/></svg></a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav">
+  <a class="l" href="#about"><em>01</em>О нас</a>
+  <a class="l" href="#prices"><em>02</em>Цены</a>
+  <a class="l" href="#team"><em>03</em>Барберы</a>
+  <a class="l" href="#works"><em>04</em>Работы</a>
+  <a class="l" href="#reviews"><em>05</em>Отзывы</a>
+  <a class="l" href="#contacts"><em>06</em>Контакты</a>
+  <div class="foot">
+    <a class="btn btn-red" href="#book">Записаться онлайн <svg><use href="#i-arr"/></svg></a>
+    <a class="btn btn-line" href="tel:+79681933957">+7 968 193-39-57</a>
+    <p>Плесецкая, 4 · ежедневно 10:00–22:00</p>
+  </div>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="bg"><img class="bw" src="https://avatars.mds.yandex.net/get-altay/4441655/2a0000018260583c13a8884acf60e48537b6/XXL" alt="Зал барбершопа Glider"></div>
+  <div class="wrap">
+    <div>
+      <div class="kick mono">Барбершоп<span class="hide-s"> · Санкт-Петербург</span> · с 2022</div>
+      <h1><span class="ln"><span>Glider</span></span><span class="ln"><span>Barbershop</span></span></h1>
+      <p class="lead">Стрижём и бреем на Плесецкой, 4. <b>5,0 на Яндекс Картах</b> — 423 оценки. Чёткие переходы, борода под опасную бритву и кофе, пока ждёте.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#book">Записаться <svg><use href="#i-arr"/></svg></a>
+        <a class="btn btn-line" href="#prices">Цены</a>
+      </div>
+    </div>
+    <div class="side">
+      <div class="badge">
+        <svg viewBox="0 0 150 150"><defs><path id="cir" d="M75 75m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs><text><textPath href="#cir">Стрижём и бреем · est. 2022 · Плесецкая 4 ·</textPath></text></svg>
+        <b>5,0<small><em>★</em> Яндекс</small></b>
+      </div>
+      <div class="pole"><div class="cap"></div><div class="tube"></div><div class="cap b"></div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="mono">Скролл</span><i></i></div>
+</section>
+
+<div class="marq"><div class="tr" id="m1"></div></div>
+<div class="marq alt"><div class="tr" id="m2"></div></div>
+
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx mono rv"><b>01</b>О нас</div><h2 class="rv d1">Мужское место <span class="o">без</span> <span class="r">суеты</span></h2></div>
+      <p class="rv d2">Glider — барбершоп в Приморском районе, в 360 м от остановки «Проспект Авиаконструкторов». Работаем каждый день с 10 до 22, записаться можно хоть на 13:05.</p>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><div class="v" data-n="5.0">5,0</div><p>средняя оценка на Яндекс Картах</p></div>
+      <div class="stat rv d1"><div class="v"><span data-n="423">0</span></div><p>оценок от гостей — и это только Яндекс</p></div>
+      <div class="stat rv d2"><div class="v"><span data-n="99">0</span><em>%</em></div><p>положительных отзывов о стрижке</p></div>
+      <div class="stat rv d3"><div class="v"><span data-n="2022">0</span></div><p>год, когда мы открылись на Плесецкой</p></div>
+    </div>
+    <div class="grid">
+      <figure class="ph p1 rv"><img class="bw" loading="lazy" src="https://avatars.mds.yandex.net/get-altay/9831711/2a0000018de753477622be4f78f7ec6586d8/XXL" alt="Барбер за работой в зале"><span class="tag">Зал · Плесецкая 4</span></figure>
+      <div class="txt">
+        <p class="big rv">Мы не обещаем «изменить жизнь». <em>Мы делаем ровную стрижку</em>, аккуратную бороду и час, после которого хочется вернуться.</p>
+        <p class="rv d1">Барбер сначала спросит, как растут волосы и что вы обычно делаете с укладкой, — и только потом возьмётся за машинку. Поэтому стрижка нормально отрастает и через месяц.</p>
+        <figure class="ph p2 rv d2"><img class="bw" loading="lazy" src="https://avatars.mds.yandex.net/get-altay/1363707/2a0000018588340500a1f523d33be3745d8c/XXL" alt="Интерьер: кресла и зеркала"></figure>
+      </div>
+    </div>
+    <div class="ritual">
+      <div class="rit rv"><span class="n">01</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 18h22v10a11 11 0 0 1-22 0z"/><path d="M32 21h3a5 5 0 0 1 0 10h-3M14 6c-2 3 2 5 0 8M21 6c-2 3 2 5 0 8M28 6c-2 3 2 5 0 8"/></svg><h3>Чай и кофе</h3><p>Предложим сразу, как зайдёте. Зона ожидания с диваном, а для сладкоежек — конфеты.</p></div>
+      <div class="rit rv d1"><span class="n">02</span><svg viewBox="0 0 48 48"><use href="#i-scis"/></svg><h3>Разговор до стрижки</h3><p>Подберём форму под ваши волосы, а не «как на картинке». Учтём пожелания по ходу работы.</p></div>
+      <div class="rit rv d2"><span class="n">03</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30 30 6l6 6-24 24z"/><path d="M30 6l12 12-6 6M12 36l-4 6M18 30l6 6"/></svg><h3>Опасная бритва</h3><p>Борода — с распариванием и контурами под опасную бритву. Чёткие линии и симметрия.</p></div>
+      <div class="rit rv d3"><span class="n">04</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="14" width="36" height="20" rx="10"/><path d="M15 21v6M12 24h6M31 22h.01M35 26h.01"/></svg><h3>Детям — приставка</h3><p>Стрижём детей, и пока папа в кресле, дети играют в приставку.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec svc" id="prices">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx mono rv"><b>02</b>Прайс</div><h2 class="rv d1">Цены <span class="o">без</span><br>сюрпризов</h2></div>
+      <p class="rv d2">Цена зависит от уровня мастера. Переключите — и прайс пересчитается. Записаться можно прямо из строки.</p>
+    </div>
+    <div class="rv"><div class="lvl" id="lvl"><span class="knob"></span><button class="on" data-l="top">Топ-барбер</button><button data-l="chef">Шеф-барбер</button></div><span class="lvl-note" id="lvlNote">Улугбек</span></div>
+    <div class="plist" id="plist"></div>
+    <div class="foot"><span>Оплата картой и наличными · подарочные сертификаты</span><a class="btn btn-red" href="#book">Выбрать и записаться <svg><use href="#i-arr"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx mono rv"><b>03</b>Команда</div><h2 class="rv d1">Ваш <span class="r">барбер</span></h2></div>
+      <p class="rv d2">У каждого мастера свой стиль. Гости пишут про них по имени — и возвращаются к ним же.</p>
+    </div>
+    <div class="team">
+      <article class="bcard rv">
+        <span class="ini">Т</span><span class="razor"></span>
+        <span class="rk">Шеф-барбер</span>
+        <div>
+          <h3>Тимур</h3>
+          <div class="meta"><div><b>5,0 <em>★</em></b>рейтинг в DIKIDI</div><div><b>106</b>оценок</div><div><b>от 1 700 ₽</b>стрижка</div></div>
+          <q>Тимур впервые предложил изменить стрижку исходя из специфики волос — прошёл месяц, волосы отрастают равномерно.</q><span>Отзыв на Яндекс Картах</span>
+          <a class="btn btn-red" href="#book" data-m="chef">Записаться к Тимуру <svg><use href="#i-arr"/></svg></a>
+        </div>
+      </article>
+      <article class="bcard rv d1">
+        <span class="ini">У</span><span class="razor"></span>
+        <span class="rk w">Топ-барбер</span>
+        <div>
+          <h3>Улугбек</h3>
+          <div class="meta"><div><b>5,0 <em>★</em></b>рейтинг в DIKIDI</div><div><b>56</b>оценок</div><div><b>от 1 500 ₽</b>стрижка</div></div>
+          <q>Идеально подстриг по моим предпочтениям и подсказал, как сделать лучше.</q><span>Отзыв на Яндекс Картах</span>
+          <a class="btn btn-red" href="#book" data-m="top">Записаться к Улугбеку <svg><use href="#i-arr"/></svg></a>
+        </div>
+      </article>
+      <figure class="ph tphoto rv"><img class="bw" loading="lazy" src="https://avatars.mds.yandex.net/get-altay/11383572/2a0000018d1916be134fd6bcbdca6e7784c4/XXL" alt="Барберы Glider"><span class="tag">Команда Glider · Плесецкая 4</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec works" id="works">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx mono rv"><b>04</b>Работы</div><h2 class="rv d1">Сделано <span class="o">в</span> Glider</h2></div>
+      <p class="rv d2">Фейды, кроп, классика и борода. Наведите на фото — проявится цвет. Тяните ленту мышью или пальцем.</p>
+    </div>
+  </div>
+  <div class="strip" id="strip"></div>
+  <div class="wrap"><div class="ctrl"><div class="bar"><i id="sbar"></i></div><div class="arrows"><button id="sPrev" aria-label="Назад"><svg style="transform:scaleX(-1)"><use href="#i-arr"/></svg></button><button id="sNext" aria-label="Вперёд"><svg><use href="#i-arr"/></svg></button></div></div></div>
+</section>
+
+<section class="sec rev" id="reviews">
+  <div class="wrap">
+    <div class="idx mono rv"><b>05</b>Отзывы</div>
+    <div class="score rv">
+      <div class="big">5<em>,</em>0</div>
+      <div><div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div><p>423 оценки · 269 отзывов на Яндекс Картах</p></div>
+      <div class="chips"><span>Персонал<b>100%</b></span><span>Барберы<b>99%</b></span><span>Стрижка<b>99%</b></span><span>Кофе<b>100%</b></span><span>Чистота<b>100%</b></span><span>Атмосфера<b>98%</b></span><span>Борода<b>96%</b></span></div>
+    </div>
+    <div class="quotes rv" id="quotes"></div>
+    <div class="nav"><div class="dots" id="qdots"></div><span class="mono" style="color:var(--muted)">Яндекс Карты · реальные отзывы</span></div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="bgimg"><img class="bw" loading="lazy" src="https://avatars.mds.yandex.net/get-altay/7668046/2a00000183701598e27776055233d5916b58/XXL" alt=""></div>
+  <div class="wrap bk">
+    <div>
+      <div class="idx mono rv"><b>06</b>Запись</div>
+      <h2 class="rv d1">Сядьте<br>в <span class="r">кресло</span></h2>
+      <p class="lead rv d2">Выберите услугу и мастера — откроем онлайн-запись DIKIDI, где видны все свободные окна. Или просто позвоните.</p>
+      <div class="cta rv d3" style="display:flex;gap:14px;margin-top:34px;flex-wrap:wrap"><a class="btn btn-line" href="tel:+79681933957"><svg><use href="#i-phone"/></svg>+7 968 193-39-57</a></div>
+    </div>
+    <div class="panel rv d2">
+      <h3>Онлайн-запись</h3>
+      <span class="lbl mono">1 · Мастер</span>
+      <div class="opts two" id="bkM"></div>
+      <span class="lbl mono">2 · Услуга</span>
+      <div class="opts" id="bkS"></div>
+      <div class="sum"><span id="bkInfo">1 ч</span><b id="bkSum">2 500 ₽</b></div>
+      <a class="btn btn-red" id="bkGo" href="https://dikidi.net/560847" target="_blank" rel="noopener">Выбрать время <svg><use href="#i-arr"/></svg></a>
+      <p class="note">Запись через DIKIDI · без звонков и ожидания</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacts">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="idx mono rv"><b>07</b>Контакты</div><h2 class="rv d1">Плесецкая, <span class="r">4</span></h2></div>
+      <p class="rv d2">Приморский район. Остановка «Проспект Авиаконструкторов» — 360 м. Рядом есть парковка, вход доступен на коляске.</p>
+    </div>
+    <div class="ct">
+      <div class="info rv">
+        <h3>Glider<br>Barbershop</h3>
+        <dl>
+          <div><dt class="mono">Сейчас</dt><dd><span class="open" id="openNow"><i></i>Открыто до 22:00</span></dd></div>
+          <div><dt class="mono">Часы</dt><dd>Ежедневно, 10:00–22:00</dd></div>
+          <div><dt class="mono">Телефон</dt><dd><a href="tel:+79681933957">+7 968 193-39-57</a></dd></div>
+          <div><dt class="mono">Адрес</dt><dd>Санкт-Петербург, Плесецкая ул., 4</dd></div>
+        </dl>
+        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-red" href="#book">Записаться <svg><use href="#i-arr"/></svg></a><a class="btn btn-line" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/glayder/229248854593/">Маршрут</a></div>
+      </div>
+      <div class="map rv d1"><iframe title="Glider на карте" data-src="https://yandex.ru/map-widget/v1/?oid=229248854593&ll=30.207711%2C60.030578&z=16"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-top">
+      <img src="logo-w.png" alt="Glider Barbershop">
+      <div class="big">Стрижём<br>и <em>бреем</em></div>
+      <a class="btn btn-red" href="#book">Записаться <svg><use href="#i-arr"/></svg></a>
+    </div>
+    <div class="ft-bot">
+      <span>© 2022–2026 Glider Barbershop · Санкт-Петербург, Плесецкая ул., 4</span>
+      <nav><a href="#prices">Цены</a><a href="#team">Барберы</a><a href="#reviews">Отзывы</a><a href="https://dikidi.net/560847" target="_blank" rel="noopener">DIKIDI</a></nav>
+    </div>
+  </div>
+</footer>
+
+<div class="sidepole" id="sidepole"><div class="rail"><div class="fill" id="spfill"></div></div><span class="c t"></span><span class="c b"></span></div>
+<div class="mbar" id="mbar"><a class="call" href="tel:+79681933957" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></a><a class="go" href="#book">Записаться <svg width="16" height="16"><use href="#i-arr"/></svg></a></div>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const Y = id => `https://avatars.mds.yandex.net/get-altay/${id}/XXL`;
+const fmt = n => n.toLocaleString("ru-RU").replace(/\u00a0/g, " ");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* intro */
+(() => {
+  const intro = $("#intro"), pc = $("#ipc");
+  const seen = sessionStorage.getItem("gl-intro") || location.search.includes("nointro");
+  if(seen || reduce){ intro.remove(); document.body.classList.add("ready"); return; }
+  let p = 0; const t = setInterval(() => { p = Math.min(100, p + 3 + Math.random() * 9); pc.textContent = String(Math.floor(p)).padStart(2, "0"); if(p >= 100){ clearInterval(t); setTimeout(() => { intro.classList.add("out"); document.body.classList.add("ready"); sessionStorage.setItem("gl-intro", 1); setTimeout(() => intro.remove(), 1200); }, 250); } }, 70);
+})();
+
+/* marquees */
+const sc = '<svg viewBox="0 0 24 24"><use href="#i-scis"/></svg>';
+const M1 = ["Стрижём и бреем", "Fade", "Борода", "Опасная бритва", "Кофе за счёт заведения", "10:00 — 22:00"];
+const M2 = ["5,0 на Яндекс Картах", "423 оценки", "Плесецкая 4", "Est. 2022", "Glider Barbershop"];
+$("#m1").innerHTML = (M1.map(t => `<span>${t}${sc}</span>`).join("")).repeat(4);
+$("#m2").innerHTML = (M2.map(t => `<span>${t}<svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span>`).join("")).repeat(4);
+
+/* prices: [name, note, top price, top time, chef price, chef time] */
+const SV = [
+  ["Стрижка + борода", "Комплекс: стрижка и оформление бороды", 2500, "1 ч", 2700, "1 ч"],
+  ["Мужская стрижка", "Машинка, ножницы, укладка", 1500, "40 мин", 1700, "30 мин"],
+  ["Оформление бороды", "Форма, контуры, опасная бритва", 1000, "30 мин", 1000, "30 мин"],
+  ["Детская стрижка", "До 10 лет включительно", 1000, "40 мин", 1200, "30 мин"],
+  ["Камуфляж", "Тонирование седины", 1000, "15 мин", 1000, "20 мин"],
+  ["Чёрная маска", "Очищение кожи лица", 800, "25 мин", 800, "20 мин"]
+];
+let lvl = "top";
+function renderPrices(anim){
+  const k = lvl === "top" ? 2 : 4;
+  $("#plist").innerHTML = SV.map((s, i) => `<div class="prow" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><h3>${s[0]}<small>${s[1]}</small></h3><span class="t">${s[k + 1]}</span><span class="p"><span class="${anim ? "p-flip" : ""}">${fmt(s[k])}</span><small>₽</small></span><a class="go" href="#book">Записаться <svg><use href="#i-arr"/></svg></a></div>`).join("");
+  $("#lvlNote").textContent = lvl === "top" ? "Мастер: Улугбек" : "Мастер: Тимур";
+}
+function moveKnob(){ const b = $("#lvl button.on"), kn = $("#lvl .knob"); kn.style.width = b.offsetWidth + "px"; kn.style.transform = `translateX(${b.offsetLeft - 5}px)`; }
+$$("#lvl button").forEach(b => b.addEventListener("click", () => { $$("#lvl button").forEach(x => x.classList.toggle("on", x === b)); lvl = b.dataset.l; moveKnob(); renderPrices(true); }));
+renderPrices(false); requestAnimationFrame(moveKnob); addEventListener("resize", moveKnob); document.fonts && document.fonts.ready.then(moveKnob);
+$("#plist").addEventListener("click", e => { const r = e.target.closest(".prow"); if(!r) return; BK.m = lvl; BK.s = +r.dataset.i; renderBook(); e.preventDefault(); $("#book").scrollIntoView({behavior:"smooth"}); });
+
+/* booking */
+const MS = {top:["Улугбек", "Топ-барбер"], chef:["Тимур", "Шеф-барбер"]};
+const BK = {m:"top", s:0};
+function renderBook(){
+  const k = BK.m === "top" ? 2 : 4;
+  $("#bkM").innerHTML = Object.entries(MS).map(([key, [n, r]]) => `<button class="opt ${BK.m === key ? "on" : ""}" data-m="${key}"><span>${n}<small>${r}</small></span><b>5,0 ★</b></button>`).join("");
+  $("#bkS").innerHTML = SV.map((s, i) => `<button class="opt ${BK.s === i ? "on" : ""}" data-s="${i}"><span>${s[0]}<small>${s[k + 1]}</small></span><b>${fmt(s[k])} ₽</b></button>`).join("");
+  const s = SV[BK.s];
+  $("#bkSum").textContent = fmt(s[k]) + " ₽";
+  $("#bkInfo").textContent = `${MS[BK.m][0]} · ${s[k + 1]}`;
+}
+$("#bkM").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if(b){ BK.m = b.dataset.m; renderBook(); } });
+$("#bkS").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if(b){ BK.s = +b.dataset.s; renderBook(); } });
+$$(".bcard [data-m]").forEach(a => a.addEventListener("click", () => { BK.m = a.dataset.m; renderBook(); }));
+renderBook();
+
+/* works strip */
+const W = [
+  ["1007647/2a00000185f9f5d4397ddefa80e4246dd584", "Фейд", "01"],
+  ["5272526/2a00000181f80f236c376890425f549dc6f4", "Борода", "02"],
+  ["11047345/2a0000018cbc4a9a90b1f2c90d96e6f01bed", "Low fade", "03"],
+  ["248099/2a00000186bdc171c4801c545694f16ed3ab", "Опасная бритва", "04"],
+  ["998237/2a000001874fdf55a87f982d85b3e8f7fb73", "Кроп", "05"],
+  ["5098556/2a00000181f80f06e56677a36b9b1e500655", "Борода · контуры", "06"],
+  ["9833544/2a00000191057bbed38c44a7993e3f4e19b7", "Фейд + укладка", "07"],
+  ["15386533/2a00000194f6cc8c2fdb5db595b0dc38e05b", "Чёрная маска", "08"],
+  ["11047345/2a0000018de7534529ff3692d88900a0ffe1", "Детская стрижка", "09"],
+  ["4286041/2a00000182083d29124ab7d67083db857f04", "В процессе", "10"]
+];
+$("#strip").innerHTML = W.map(([id, t, n]) => `<figure><img class="bw" loading="lazy" src="${Y(id)}" alt="${t}"><figcaption><span>${t}</span><b>${n}</b></figcaption></figure>`).join("");
+(() => {
+  const s = $("#strip"), bar = $("#sbar");
+  let down = false, x0 = 0, l0 = 0, moved = false;
+  s.addEventListener("pointerdown", e => { if(e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; l0 = s.scrollLeft; s.classList.add("drag"); });
+  addEventListener("pointermove", e => { if(!down) return; const dx = e.clientX - x0; if(Math.abs(dx) > 4) moved = true; s.scrollLeft = l0 - dx; });
+  addEventListener("pointerup", () => { down = false; s.classList.remove("drag"); });
+  const upd = () => { const m = s.scrollWidth - s.clientWidth, w = s.clientWidth / s.scrollWidth * 100; bar.style.width = w + "%"; bar.style.left = (m ? s.scrollLeft / m : 0) * (100 - w) + "%"; };
+  s.addEventListener("scroll", upd, {passive:true}); addEventListener("resize", upd); setTimeout(upd, 300);
+  const step = () => s.querySelector("figure").offsetWidth + 20;
+  $("#sNext").onclick = () => s.scrollBy({left:step() * 2, behavior:"smooth"});
+  $("#sPrev").onclick = () => s.scrollBy({left:-step() * 2, behavior:"smooth"});
+})();
+
+/* reviews */
+const Q = [
+  ["Тимур впервые предложил изменить стрижку исходя из специфики волос. Прошёл месяц — волосы отрастают равномерно и смотрится очень аккуратно.", "Ольча С.", "мастер Тимур"],
+  ["Мастер Улугбек с золотыми руками, прекрасно понимает клиента, сделал аккуратную стрижку. Видно, что человек любит свою работу.", "Гость", "мастер Улугбек"],
+  ["800 ₽ с распариванием лица и выведением контуров опасной бритвой. Качество и сервис на высоте.", "D-mone", "оформление бороды"],
+  ["Классное место, парни профи своего дела. Круто подстригут, побреют и накормят вкусным кофе. Прихожу с детьми — они играют в приставку.", "Сергей Романов", "постоянный гость"],
+  ["Мой сын застенчивый, но Улугбек легко расположил к себе, шутил. Стрижку сделал именно так, как я просила.", "Гостья", "детская стрижка"]
+];
+$("#quotes").innerHTML = Q.map(([t, a, w], i) => `<div class="qt ${i ? "" : "on"}"><blockquote>${t}</blockquote><cite><b>${a}</b>· ${w}</cite></div>`).join("");
+$("#qdots").innerHTML = Q.map((_, i) => `<button class="${i ? "" : "on"}" aria-label="Отзыв ${i + 1}"></button>`).join("");
+let qi = 0, qt;
+function showQ(i){ qi = (i + Q.length) % Q.length; $$("#quotes .qt").forEach((q, j) => q.classList.toggle("on", j === qi)); $$("#qdots button").forEach((d, j) => d.classList.toggle("on", j === qi)); clearTimeout(qt); qt = setTimeout(() => showQ(qi + 1), 7000); }
+$$("#qdots button").forEach((d, i) => d.onclick = () => showQ(i));
+showQ(0);
+
+/* reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; e.target.classList.add("in"); io.unobserve(e.target); }), {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+$$(".rv").forEach(el => io.observe(el));
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if(!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, to = parseFloat(el.dataset.n), dec = el.dataset.n.includes("."), t0 = performance.now(), D = 1600;
+  const tick = t => { const k = Math.min(1, (t - t0) / D), v = to * (1 - Math.pow(1 - k, 4)); el.textContent = dec ? v.toFixed(1).replace(".", ",") : Math.round(v); if(k < 1) requestAnimationFrame(tick); };
+  if(reduce){ el.textContent = dec ? String(to).replace(".", ",") : to; } else requestAnimationFrame(tick);
+}), {threshold:.6});
+$$("[data-n]").forEach(el => cio.observe(el));
+
+/* header, side pole, mobile bar, hero parallax */
+const hdr = $("#hdr"), sp = $("#sidepole"), spf = $("#spfill"), mbar = $("#mbar"), heroImg = $(".hero .bg img");
+function onScroll(){
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  hdr.classList.toggle("solid", y > 40);
+  sp.classList.toggle("on", y > innerHeight * .6);
+  spf.style.height = (H ? y / H * 100 : 0) + "%";
+  const br = $("#book").getBoundingClientRect();
+  mbar.classList.toggle("show", y > innerHeight * .7 && !(br.top < innerHeight && br.bottom > 0) && !document.body.classList.contains("menu"));
+  if(!reduce && y < innerHeight * 1.2) heroImg.parentNode.style.transform = `translateY(${y * .25}px)`;
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* burger */
+$("#burger").onclick = () => { document.body.classList.toggle("menu"); onScroll(); };
+$$("#mnav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("menu")));
+addEventListener("keydown", e => { if(e.key === "Escape") document.body.classList.remove("menu"); });
+
+/* open now (Moscow time) */
+(() => {
+  const h = +new Intl.DateTimeFormat("ru-RU", {hour:"numeric", hour12:false, timeZone:"Europe/Moscow"}).format(new Date());
+  const open = h >= 10 && h < 22, el = $("#openNow");
+  el.classList.toggle("closed", !open);
+  el.lastChild.textContent = open ? "Открыто до 22:00" : "Закрыто · откроемся в 10:00";
+  $("#tb-open").textContent = open ? "Открыто до 22:00" : "Закрыто · с 10:00";
+})();
+
+/* map: load when visible at final size, nudge to fill */
+(() => {
+  const f = $(".ct .map iframe"); let done = false;
+  const nudge = () => { f.style.width = "calc(100% - 2px)"; requestAnimationFrame(() => requestAnimationFrame(() => f.style.width = "")); };
+  f.addEventListener("load", () => { if(f.getAttribute("src")) [400, 1500, 3500].forEach(t => setTimeout(nudge, t)); });
+  const chk = () => { if(done) return; const r = f.getBoundingClientRect(); if(r.top < innerHeight + 400 && r.width > 50){ done = true; setTimeout(() => f.src = f.dataset.src, 900); } };
+  addEventListener("scroll", chk, {passive:true}); addEventListener("load", chk); setInterval(chk, 800);
+  if(window.ResizeObserver){ let w0 = 0, t; new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if(Math.abs(w - w0) < 2) return; w0 = w; clearTimeout(t); t = setTimeout(() => done && nudge(), 350); }).observe(f.parentNode); }
+})();
+</script>
+</body>
+</html>
